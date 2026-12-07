@@ -34,6 +34,7 @@ export default defineConfig({
         "zlib",
         "buffer",
         "querystring",
+        "string_decoder",
       ],
       // Rolldown does not polyfill import.meta.url for CJS output; the entrypoint guard in src/index.ts depends on it
       transform: {
