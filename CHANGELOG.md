@@ -1,5 +1,15 @@
 # fusion-action-app-change
 
+## 2.0.2
+
+### Patch Changes
+
+- [#49](https://github.com/equinor/fusion-action-app-change/pull/49) [`c6701d0`](https://github.com/equinor/fusion-action-app-change/commit/c6701d0060d46f48f4ffb6a913aa67604ce182dc) Thanks [@eikeland](https://github.com/eikeland)! - Remove unused `sqlite` and `sqlite3` dependencies to resolve open `tar` security advisories.
+  
+  - Remove unused `sqlite` and `sqlite3` direct dependencies from `package.json` and remove `sqlite3` from `allowBuilds` in `pnpm-workspace.yaml`
+  - Eliminate transitive `tar` (`7.5.22`) and `node-gyp` dependencies from `pnpm-lock.yaml`, resolving Dependabot alerts [#130](https://github.com/equinor/fusion-action-app-change/issues/130)–[#139](https://github.com/equinor/fusion-action-app-change/issues/139) (and all 21 `pnpm audit` advisories) tracked in equinor/fusion-core-tasks#3349
+  - Externalize Node's built-in `string_decoder` module in `vite.config.ts` and rebuild `dist/index.js` so `@actions/exec` uses the built-in module rather than the removed transitive polyfill
+
 ## 2.0.1
 
 ### Patch Changes
