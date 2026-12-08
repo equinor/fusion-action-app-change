@@ -1,5 +1,4 @@
 allowBuilds:
   esbuild: true
-  sqlite3: true
 overrides:
   undici: '>=8.12.2'
